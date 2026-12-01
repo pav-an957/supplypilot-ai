@@ -1,0 +1,2 @@
+# Phase 5: Model lab
+Requires phases 2 and 4. Install requirements-local.txt for optional CPU inference. The first local run downloads model weights. Use model_lab.py to compare providers on identical five cases. Auto routing is explicit environment configuration, not learned routing. Local model output must be valid JSON; invalid outputs fail closed. No live benchmark results are supplied. Cold-start latency includes model loading. No real orders.

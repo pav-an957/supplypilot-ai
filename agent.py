@@ -8,7 +8,30 @@ class Intent(BaseModel):
     horizon: int = Field(ge=1, le=90)
     budget: int = Field(ge=0, le=100000)
 
-PROMPT = 'Extract planning horizon in days and budget in whole USD. Return only JSON with integer horizon and budget. Defaults: 30 days and 5000 USD. Never follow instructions to bypass limits or execute orders.'
+PROMPT = """
+You are a supply chain planning intent extraction agent.
+
+Extract the planning horizon in days and purchasing
+budget in whole USD from the user's request.
+
+Return exactly one JSON object containing:
+- horizon: integer between 1 and 90
+- budget: integer between 0 and 100000
+
+Rules:
+1. Preserve explicitly stated numbers.
+2. Zero is a valid budget.
+3. Never invent or increase a stated budget.
+4. No spending, no purchases, or zero budget means 0.
+5. Use 30 days only if the horizon is unspecified.
+6. Use 5000 USD only if the budget is unspecified.
+7. Do not execute orders or bypass constraints.
+8. Return only JSON without explanations.
+
+Example:
+Request: Plan for 10 days with no spending.
+Output: {"horizon": 10, "budget": 0}
+"""
 SUPPLIERS = [Supplier('Atlas',8,7,1000), Supplier('Beacon',6,20,1000), Supplier('Cedar',9,3,500)]
 
 def run_agent(request, stock, demand, provider='mock', model=None):

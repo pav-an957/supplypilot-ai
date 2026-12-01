@@ -1,0 +1,2 @@
+# Evaluation lab
+Run `python -m evaluate` for the fixed mock baseline (expected 1/5 exact matches). Run `python -m streamlit run evaluation_app.py` for the UI. Live evaluation requires an API key and model ID. Each run stores per-case results, errors, token totals and latency in SQLite. This measures intent extraction, not end-to-end planning accuracy. No live benchmark results are claimed. Add `evaluation_runs.sqlite3` to .gitignore before running. Hugging Face, model routing and cost estimates are not implemented in this increment.
