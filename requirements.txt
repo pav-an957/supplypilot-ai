@@ -1,6 +1,15 @@
-streamlit
+streamlit>=1.36
 pytest
 pydantic>=2
 python-dotenv
 openai
 anthropic
+requests
+pandas
+numpy
+langgraph
+fastapi
+uvicorn
+transformers
+torch
+sentence-transformers
