@@ -60,4 +60,4 @@ Run `python -m pytest -q`. GitHub Actions and Docker configuration are included;
 Never commit API keys, `.env`, virtual environments, model weights or local databases.
 ## Executive Control Tower
 
-![SupplyPilot AI Control Tower](screenshots/dashboard.png)
+![SupplyPilot AI Control Tower](screenshots/control-tower.png)
