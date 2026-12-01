@@ -22,11 +22,12 @@ if run:
     st.session_state.pop('simulation',None)
     try:
         api_url = os.getenv("API_URL", "http://127.0.0.1:8000")
-response = requests.post(
-    f"{api_url.rstrip('/')}/v1/plan",
-    json=request,
-    timeout=120
-)
+        response = requests.post(
+            f"{api_url.rstrip('/')}/v1/plan",
+            json=request,
+            timeout=120
+        )   
+
         response.raise_for_status()
         st.session_state.simulation=(request,response.json())
     except (requests.RequestException,ValueError) as exc:
